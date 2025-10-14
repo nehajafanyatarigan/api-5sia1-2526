@@ -1,4 +1,5 @@
 <?php
+
 use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -13,17 +14,17 @@ return new class extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor( User::class)
-            ->nullabel()
-            ->constrained()
-            ->cascadeOnUpdate() // ikut berubah saat user di ubah
-            ->nullOnDelete();   // kosongkan saat user di hapus
+            $table->foreignIdFor(User::class)
+                ->nullable()
+                ->constrained()
+                ->cascadeOnUpdate() // ikut berubah saat user diubah
+                ->nullOnDelete();   // kosongkan saat user dihapus
             $table->string('name');
-            $table->string ('image_path')->nullabel();
-            $tab->boolean('is_available')->default(true);
+            $table->string('image_path')->nullable();
+            $table->boolean('is_available')->default(true);
             $table->integer('stock')->default(1);
             $table->float('price')->default(0);
-            $table->text('description')->nullabel();
+            $table->text('description')->nullable();
             $table->timestamps();
         });
     }
